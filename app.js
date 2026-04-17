@@ -24,6 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   //function that loops through the array and displays each book on the page
   function displayBooks() {
+    const bookList = document.getElementById('book-list');
+    bookList.innerHTML = ''; // Clear existing content
     myLibrary.forEach(book => {
       // Your display logic here
       const bookElement = document.createElement('div');
@@ -51,18 +53,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const addBookBtn = document.getElementById('add-book-btn');
   const confirmBtn = document.getElementById('confirm-btn');
   const cancelBtn = document.getElementById('cancel-btn');
-  // Event listener for the modal buttons
+
+  // Event listeners for the modal buttons
   addBookBtn.addEventListener('click', () => { 
     dialogEl.showModal();    
   })
 
-  confirmBtn.addEventListener('click', () => {
+  // This event listener will grab the values from the form and add the book to the library, then close the modal
+  confirmBtn.addEventListener('click', (e) => {
+    e.preventDefault();
     const title = document.getElementById('title').value;
     const author = document.getElementById('author').value;
     const pages = document.getElementById('pages').value;
     const isRead = document.getElementById('isRead').checked;
     addBookToLibrary(title, author, pages, isRead);
     dialogEl.close();
+    displayBooks();
   });
 
   cancelBtn.addEventListener('click', () => {
