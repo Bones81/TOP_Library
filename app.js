@@ -1,8 +1,8 @@
 // Main application file
 document.addEventListener('DOMContentLoaded', () => {
   console.log('App initialized');
+  // Array to store book objects
   const myLibrary = []
-  // Your code here
 
   // Book constructor
   function Book(title, author, pages, isRead) {
@@ -13,10 +13,14 @@ document.addEventListener('DOMContentLoaded', () => {
     this.id = crypto.randomUUID();
   }
 
-
   // function that takes arguments and stores the new book object into an array
   // those books also get a unique id (crypto,randomUUID())
   function addBookToLibrary(title, author, pages, isRead) {
+    if (!title || !author || !pages) {
+      alert('All fields are required to add a book.');
+      console.error('All fields are required to add a book.');
+      return;
+    }
     const newBook = new Book(title, author, pages, isRead);
     myLibrary.push(newBook);
     console.log('Book added to library:', newBook);
@@ -35,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p>Author: ${book.author}</p>
           <p>Pages: ${book.pages}</p>
           <p>Status: ${book.isRead ? 'Read' : 'Not Read'}</p> 
+          <button class="delete-btn" data-id="${book.id}">Delete</button>
       </div>  
       `;
       document.getElementById('book-list').appendChild(bookElement);
@@ -75,5 +80,15 @@ document.addEventListener('DOMContentLoaded', () => {
     dialogEl.close();
   });
 
-
+  // Delete book functionality
+  document.querySelectorAll('.delete-btn').forEach(button => {
+    button.addEventListener('click', (e) => {
+      const bookId = e.target.getAttribute('data-id');
+      const bookIndex = myLibrary.findIndex(book => book.id === bookId);
+      if (bookIndex !== -1) {
+        myLibrary.splice(bookIndex, 1);
+        displayBooks();
+      }
+    });
+  });
 });

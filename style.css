@@ -57,7 +57,7 @@ input[type="checkbox"] {
   vertical-align: middle;
 }
 
-form button {
+button {
   background-color: #28a745;
   color: white;
   border: none;
@@ -73,6 +73,10 @@ form button {
 
 #cancel-btn {
   background-color: red;
+}
+
+.delete-btn {
+  background-color: darkred;
 }
 
 dialog::backdrop {
