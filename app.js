@@ -23,7 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const newBook = new Book(title, author, pages, isRead);
     myLibrary.push(newBook);
-    console.log('Book added to library:', newBook);
+    console.log('Book added to library:');
+    console.table(newBook);
   }
 
   //function that loops through the array and displays each book on the page
@@ -31,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const bookList = document.getElementById("book-list");
     bookList.innerHTML = ""; // Clear existing content
     myLibrary.forEach((book) => {
-      // Your display logic here
       const bookElement = document.createElement("div");
       bookElement.innerHTML = `
       <div class="book-card">
