@@ -4,3 +4,78 @@
   box-sizing: border-box;
 }
 
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f0f0;
+  padding: 20px;
+}
+
+button#add-book-btn {
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.book-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: none;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  font-size: 2rem;
+}
+
+input[type="text"], input[type="number"] {
+  width: 360px;
+  font-size: 2rem;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px; 
+  background-color: ivory
+}
+
+input[type="checkbox"] {
+  width: 40px;
+  height: 40px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+form button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#confirm-btn {
+  background-color: green;
+}
+
+#cancel-btn {
+  background-color: red;
+}
+
+dialog::backdrop {
+  background: linear-gradient(45deg, rebeccapurple, magenta, cyan, lavender, lightblue);
+  opacity: 0.5;
+}

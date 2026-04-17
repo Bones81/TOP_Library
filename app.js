@@ -28,10 +28,12 @@ document.addEventListener('DOMContentLoaded', () => {
       // Your display logic here
       const bookElement = document.createElement('div');
       bookElement.innerHTML = `
-        <h3>${book.title}</h3>
-        <p>Author: ${book.author}</p>
-        <p>Pages: ${book.pages}</p>
-        <p>Status: ${book.isRead ? 'Read' : 'Not Read'}</p>
+      <div class="book-card">
+          <h3>${book.title}</h3>
+          <p>Author: ${book.author}</p>
+          <p>Pages: ${book.pages}</p>
+          <p>Status: ${book.isRead ? 'Read' : 'Not Read'}</p> 
+      </div>  
       `;
       document.getElementById('book-list').appendChild(bookElement);
     });
@@ -44,6 +46,28 @@ document.addEventListener('DOMContentLoaded', () => {
   addBookToLibrary('Harry Potter and the Sorcerer\'s Stone', 'J.K. Rowling', 309, false);
 
   displayBooks();
+
+  const dialogEl = document.querySelector('dialog');
+  const addBookBtn = document.getElementById('add-book-btn');
+  const confirmBtn = document.getElementById('confirm-btn');
+  const cancelBtn = document.getElementById('cancel-btn');
+  // Event listener for the modal buttons
+  addBookBtn.addEventListener('click', () => { 
+    dialogEl.showModal();    
+  })
+
+  confirmBtn.addEventListener('click', () => {
+    const title = document.getElementById('title').value;
+    const author = document.getElementById('author').value;
+    const pages = document.getElementById('pages').value;
+    const isRead = document.getElementById('isRead').checked;
+    addBookToLibrary(title, author, pages, isRead);
+    dialogEl.close();
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    dialogEl.close();
+  });
 
 
 });
