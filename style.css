@@ -18,6 +18,7 @@ button#add-book-btn {
   margin: 1rem;
   border-radius: 5px;
   cursor: pointer;
+  font-size: 2rem;
 }
 
 .book-card {
@@ -73,6 +74,15 @@ button {
 
 #cancel-btn {
   background-color: red;
+}
+
+.toggle-btn {
+  font-size: 1rem;
+  margin-left: 1rem;
+  color: black;
+  background-color: khaki;
+  padding: 5px;
+  border: 1px solid black;
 }
 
 .delete-btn {
